@@ -1,0 +1,94 @@
+@charset "utf-8";
+html, body, div, span, h1, h2, h3, p, a, label, input, textarea, select, button, table, th, td, ol, li, code {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-family: "Microsoft YaHei", "PingFang SC", Arial, Verdana, sans-serif;
+}
+body { background: #f3f5f9; color: #1f2937; font-size: 14px; line-height: 1.7; }
+a { color: #165DFF; text-decoration: none; }
+a:hover { text-decoration: underline; }
+code { background: #f2f5fa; padding: 1px 4px; font-family: Consolas, "Courier New", monospace; font-size: 12px; }
+.wrap { width: auto; max-width: 980px; margin: 0 auto; padding: 0 16px; }
+.install-top { background: #ffffff; border-top: 3px solid #165DFF; border-bottom: 1px solid #e3e8ef; }
+.install-top .wrap { padding-top: 14px; padding-bottom: 14px; }
+.logo { font-size: 18px; font-weight: bold; color: #111827; }
+.ver { font-size: 12px; color: #8a94a6; margin-left: 10px; }
+.card { background: #ffffff; border: 1px solid #e3e8ef; padding: 24px; margin: 22px 0; border-radius: 6px; -moz-border-radius: 6px; -webkit-border-radius: 6px; }
+h1 { font-size: 21px; color: #111827; margin-bottom: 6px; }
+h2 { font-size: 16px; color: #111827; margin: 22px 0 10px; padding-bottom: 6px; border-bottom: 1px solid #eef1f6; }
+h3 { font-size: 14px; margin-bottom: 6px; }
+.muted { color: #6b7280; font-size: 13px; }
+.small { font-size: 12px; }
+.small.muted { color: #8a94a6; }
+
+.steps { overflow: hidden; margin: 20px 0 0; }
+.step { float: left; width: 15%; margin-right: 1.6%; background: #ffffff; border: 1px solid #e3e8ef; padding: 9px 4px; text-align: center; font-size: 13px; color: #8a94a6; }
+.step-last { margin-right: 0; }
+.step .num { display: inline-block; width: 20px; height: 20px; line-height: 20px; text-align: center; background: #eef1f6; color: #8a94a6; margin-right: 6px; font-weight: bold; border-radius: 10px; -moz-border-radius: 10px; -webkit-border-radius: 10px; }
+.step.on { border-color: #165DFF; color: #165DFF; }
+.step.on .num { background: #165DFF; color: #ffffff; }
+.step.done { color: #146c43; border-color: #b7e4c7; }
+.step.done .num { background: #146c43; color: #ffffff; }
+
+.alert { padding: 10px 14px; margin: 14px 0; border: 1px solid; font-size: 13px; border-radius: 4px; }
+.alert-ok { background: #effaf3; border-color: #b7e4c7; color: #146c43; }
+.alert-err { background: #fff1f1; border-color: #f5c2c2; color: #b42318; }
+.alert-warn { background: #fff9e8; border-color: #f3dfa2; color: #8a6100; }
+.notice { background: #f7faff; border: 1px solid #dbe6ff; color: #334155; padding: 12px 14px; margin: 14px 0; font-size: 13px; }
+
+.table-wrap { width: 100%; overflow-x: auto; }
+.check-table, .sum-table { border-collapse: collapse; width: 100%; }
+.check-table th, .check-table td, .sum-table th, .sum-table td { border: 1px solid #e3e8ef; padding: 8px 10px; font-size: 13px; text-align: left; }
+.check-table th, .sum-table th { background: #f7f9fc; color: #374151; font-weight: bold; }
+.sum-table th { width: 150px; }
+.req { display: inline-block; margin-left: 6px; padding: 0 5px; background: #fff1f1; color: #b42318; font-size: 11px; border: 1px solid #f5c2c2; }
+.tag { display: inline-block; padding: 1px 8px; font-size: 12px; border: 1px solid; }
+.tag-ok { background: #effaf3; border-color: #b7e4c7; color: #146c43; }
+.tag-warn { background: #fff9e8; border-color: #f3dfa2; color: #8a6100; }
+.tag-fail { background: #fff1f1; border-color: #f5c2c2; color: #b42318; }
+
+.form-row { margin-bottom: 14px; overflow: hidden; zoom: 1; }
+.form-row label { float: left; width: 150px; padding-top: 8px; font-size: 13px; color: #374151; font-weight: bold; }
+.form-row .ctl { margin-left: 160px; font-size: 13px; color: #374151; }
+.form-row .ctl input.txt, .form-row .ctl input[type="text"], .form-row .ctl input[type="password"], .form-row .ctl select {
+    padding: 7px 9px; border: 1px solid #cfd8e3; background: #fff; font-size: 13px; line-height: 18px; width: 60%; max-width: 420px; border-radius: 4px;
+}
+.form-row .ctl input[type="checkbox"], .form-row .ctl input[type="radio"] { margin-right: 5px; }
+.inline { display: inline; font-weight: normal; }
+.mode-option { border: 1px solid #e3e8ef; padding: 14px; margin-bottom: 12px; border-radius: 4px; }
+.mode-option label { font-size: 14px; }
+.actions { margin-top: 22px; padding-top: 16px; border-top: 1px solid #eef1f6; }
+.btn { display: inline-block; padding: 9px 20px; border: 1px solid #cfd8e3; background: #fff; color: #374151; font-size: 14px; line-height: 20px; cursor: pointer; text-decoration: none; border-radius: 4px; }
+.btn:hover { background: #f7f9fc; text-decoration: none; }
+.btn-primary { background: #165DFF; border-color: #165DFF; color: #fff; font-weight: bold; }
+.btn-primary:hover { background: #0e4bd6; color: #fff; }
+.btn-danger { background: #fff1f1; border-color: #f5c2c2; color: #b42318; }
+.actions .btn { margin-right: 8px; }
+
+.agree { display: block; margin: 16px 0; font-size: 13px; color: #374151; }
+.agree input { margin-right: 6px; }
+
+.done-icon { width: 52px; height: 52px; line-height: 52px; text-align: center; background: #effaf3; color: #146c43; border: 1px solid #b7e4c7; font-size: 18px; font-weight: bold; margin-bottom: 12px; border-radius: 26px; }
+.install-log { background: #f7f9fc; border: 1px solid #e3e8ef; padding: 12px; margin: 14px 0; font-size: 12px; font-family: Consolas, "Courier New", monospace; max-height: 240px; overflow: auto; }
+.security-box { background: #fff9e8; border: 1px solid #f3dfa2; padding: 14px; margin: 14px 0; }
+.security-box ol { margin-left: 20px; font-size: 13px; }
+.security-box li { margin-bottom: 4px; }
+.install-foot { text-align: center; color: #8a94a6; font-size: 12px; padding: 24px 0 30px; }
+
+@media screen and (max-width: 760px) {
+    .wrap { padding: 0 12px; }
+    .card { padding: 16px; }
+    .steps { overflow: visible; }
+    .step { float: none; width: auto; margin: 0 0 6px; text-align: left; }
+    .form-row label { float: none; width: auto; display: block; padding-top: 0; margin-bottom: 4px; }
+    .form-row .ctl { margin-left: 0; }
+    .form-row .ctl input[type="text"], .form-row .ctl input[type="password"], .form-row .ctl select { width: 92%; }
+    .check-table th, .check-table td, .sum-table th, .sum-table td { padding: 6px 6px; font-size: 12px; }
+    .sum-table th { width: 100px; }
+    h1 { font-size: 18px; }
+}
+@media screen and (max-width: 380px) {
+    .check-table td:nth-child(4) { display: none; }
+    .check-table th:nth-child(4) { display: none; }
+}

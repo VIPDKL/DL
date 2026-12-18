@@ -1,0 +1,44 @@
+# Linklet Apache 配置（Apache 2.2 / 2.4 兼容）
+# 若主机报 500，请逐段注释排查；通常只需保留 Rewrite 规则。
+
+DirectoryIndex index.php index.html
+
+<IfModule mod_autoindex.c>
+    IndexIgnore *
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # 不写 RewriteBase，自动适配根目录或任意子目录
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    # 形式三：/s/短码
+    RewriteRule ^s/([A-Za-z0-9_-]{1,190})/?$ go.php?c=$1 [L,QSA]
+    # 兼容旧版根目录伪静态：/短码
+    RewriteRule ^([A-Za-z0-9_-]{1,190})$ go.php?c=$1 [L,QSA]
+</IfModule>
+
+# 禁止直接访问配置文件
+<IfModule mod_authz_core.c>
+    <FilesMatch "^config\.php$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+<IfModule !mod_authz_core.c>
+    <FilesMatch "^config\.php$">
+        Order allow,deny
+        Deny from all
+    </FilesMatch>
+</IfModule>
+
+# 禁止访问数据目录（data 目录内另有 .htaccess 双重保护）
+<IfModule mod_rewrite.c>
+    RewriteRule ^(data|core|rewrite)/ - [F,L]
+</IfModule>
+
+# 默认字符集与安全头（老版本 Apache 会自动忽略不支持项）
+AddDefaultCharset UTF-8
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+</IfModule>

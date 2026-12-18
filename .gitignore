@@ -1,0 +1,7 @@
+# 安装向导生成的运行时配置与数据
+/config.php
+/install.lock
+/data/db.php
+/data/db.lock
+/data/rl/
+/data/logs/
